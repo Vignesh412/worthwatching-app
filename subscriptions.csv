@@ -1,0 +1,6 @@
+app,category,cost_inr,billing_cycle,last_billed_date,previous_cost_inr
+Netflix,Streaming,499,Monthly,2026-07-17,199
+Amazon Prime,Streaming,1499,Yearly,2026-01-15,
+Zee5,Streaming,299,Monthly,2026-08-10,
+Hotstar,Streaming,1499,Yearly,,
+YouTube,Streaming,0,Monthly,,
