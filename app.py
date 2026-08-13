@@ -5,6 +5,7 @@ import time
 import math
 import difflib
 import base64
+import platform
 import urllib.request
 import urllib.parse
 import xml.etree.ElementTree as ET
@@ -1752,10 +1753,25 @@ elif st.session_state.step == 2:
 
     else:
         if not OCR_AVAILABLE or not TESSERACT_READY:
+            _os_name = platform.system()
+            if _os_name == "Darwin":
+                _install_hint = "Mac: run `brew install tesseract` in Terminal, then restart the app."
+            elif _os_name == "Windows":
+                _install_hint = (
+                    "Windows: install Tesseract from https://github.com/UB-Mannheim/tesseract/wiki, "
+                    "then restart the app."
+                )
+            elif _os_name == "Linux":
+                _install_hint = (
+                    "Linux: run `sudo apt-get install tesseract-ocr` (or your distro's equivalent), "
+                    "then restart the app. If this is deployed on Streamlit Community Cloud, add a "
+                    "`packages.txt` file with `tesseract-ocr` in it to the repo root and reboot the app."
+                )
+            else:
+                _install_hint = "Install the Tesseract OCR engine for your platform, then restart the app."
             st.error(
                 "Tesseract OCR engine not found on this machine.\n\n"
-                "Mac: run `brew install tesseract` in Terminal, then restart the app. "
-                "Or switch to CSV upload above."
+                f"{_install_hint} Or switch to CSV upload above."
             )
         else:
             st.caption("Settings → Screen Time → See All Activity (list view). One screenshot per week.")
